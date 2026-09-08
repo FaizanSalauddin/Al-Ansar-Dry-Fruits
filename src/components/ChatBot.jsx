@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import ReactMarkdown from "react-markdown";
 
 const predefinedQuestions = [
+    "Who is Your Developer?",
     "Best dry fruits for memory?",
     "Weight gain ke liye kya khau?",
     "Heart health ke liye kya best hai?",
