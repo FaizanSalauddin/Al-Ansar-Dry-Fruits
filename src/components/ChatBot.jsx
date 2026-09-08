@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import ReactMarkdown from "react-markdown";
 
 const predefinedQuestions = [
     "Best dry fruits for memory?",
@@ -374,7 +375,20 @@ const ChatBot = () => {
                                                 }`}
                                         >
                                             <div className="whitespace-pre-line">
-                                                {msg.text}
+                                                <ReactMarkdown
+                                                    components={{
+                                                        a: ({ node, ...props }) => (
+                                                            <a
+                                                                {...props}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                className="text-blue-600 underline hover:text-blue-800"
+                                                            />
+                                                        ),
+                                                    }}
+                                                >
+                                                    {msg.text}
+                                                </ReactMarkdown>
                                             </div>
                                             {/* Timestamp */}
                                             <div className={`text-[9px] mt-1 ${msg.sender === "user" ? "text-amber-100" : "text-gray-400"} flex items-center justify-end gap-1`}>
@@ -540,8 +554,8 @@ const ChatBot = () => {
                                 whileTap={{ scale: 0.9 }}
                                 onClick={() => sendMessage()}
                                 className={`w-10 h-10 flex items-center justify-center rounded-full ${input.trim()
-                                        ? "bg-gradient-to-r from-amber-600 to-amber-700 text-white shadow-md hover:shadow-lg"
-                                        : "bg-gray-100 text-gray-400 cursor-not-allowed"
+                                    ? "bg-gradient-to-r from-amber-600 to-amber-700 text-white shadow-md hover:shadow-lg"
+                                    : "bg-gray-100 text-gray-400 cursor-not-allowed"
                                     } transition-all`}
                                 disabled={!input.trim()}
                             >
