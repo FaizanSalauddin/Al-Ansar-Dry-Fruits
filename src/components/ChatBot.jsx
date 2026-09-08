@@ -185,20 +185,6 @@ const ChatBot = () => {
                     return [...prevArray, botMessage];
                 });
 
-                // Add follow-up message after a short delay
-                setTimeout(() => {
-                    const followUpMessage = {
-                        text: "Is there anything else I can help you with? 😊",
-                        sender: "bot",
-                        products: [],
-                        timestamp: new Date(),
-                    };
-                    setMessages((prev) => {
-                        const prevArray = Array.isArray(prev) ? prev : DEFAULT_MESSAGES;
-                        return [...prevArray, followUpMessage];
-                    });
-                }, 1000);
-
                 setIsTyping(false);
             }, 600);
         } catch (err) {
@@ -308,9 +294,17 @@ const ChatBot = () => {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 50, scale: 0.3 }}
                         transition={{ type: "spring", damping: 25, stiffness: 200 }}
-                        className="fixed bottom-20 right-5 w-80 h-[500px] bg-white rounded-2xl shadow-2xl flex flex-col overflow-hidden z-50 border border-amber-200"
+                        className="
+    fixed bottom-20 right-3 sm:right-5
+    w-[calc(100vw-24px)] sm:w-80
+    max-w-[360px]
+    h-[min(600px,calc(100vh-100px))]
+    bg-white rounded-2xl shadow-2xl
+    flex flex-col overflow-hidden z-50
+    border border-amber-200
+"
                     >
-                        <div className="bg-gradient-to-r from-amber-700 to-amber-800 text-white p-3 flex items-center space-x-3">
+                        <div className="bg-gradient-to-r from-amber-700 via-amber-700 to-orange-800 text-white px-4 py-3 flex items-center gap-3 shadow-sm">
                             <motion.div
                                 initial={{ scale: 0 }}
                                 animate={{ scale: 1 }}
@@ -328,10 +322,15 @@ const ChatBot = () => {
                                 />
                             </motion.div>
                             <div className="flex-1">
-                                <div className="font-semibold">Ansari <span className="font-semibold">- Your AI Assistant
-                                </span> </div>
-                                <div className="text-xs text-amber-100 flex items-center">
-                                    <span className="w-2 h-2 bg-green-400 rounded-full mr-2 animate-pulse"></span>
+                                <div className="font-semibold text-sm sm:text-base">
+                                    Ansari
+                                    <span className="font-normal text-amber-100">
+                                        {" "}• Your AI Assistant
+                                    </span>
+                                </div>
+
+                                <div className="text-[11px] text-amber-100 flex items-center">
+                                    <span className="w-2 h-2 bg-green-400 rounded-full mr-1.5 animate-pulse"></span>
                                     Online
                                 </div>
                             </div>
@@ -347,7 +346,12 @@ const ChatBot = () => {
                             </motion.button>
                         </div>
 
-                        <div className="flex-1 p-3 overflow-y-auto bg-[#e5ddd5] bg-opacity-30" style={{ backgroundImage: 'radial-gradient(circle at 10px 10px, rgba(255,255,255,0.2) 2px, transparent 2px)', backgroundSize: '20px 20px' }}>
+                        <div className="
+        flex-1 p-3 sm:p-4
+        overflow-y-auto
+        bg-gradient-to-b from-amber-50/40 via-white to-orange-50/30
+        scroll-smooth
+    " style={{ backgroundImage: 'radial-gradient(circle at 10px 10px, rgba(255,255,255,0.2) 2px, transparent 2px)', backgroundSize: '20px 20px' }}>
                             {safeMessages.map((msg, i) => (
                                 <motion.div
                                     key={i}
@@ -364,12 +368,14 @@ const ChatBot = () => {
                                     <div className={`max-w-[75%] ${msg.sender === "user" ? "order-1" : "order-2"}`}>
                                         <motion.div
                                             whileHover={{ scale: 1.02 }}
-                                            className={`relative p-2 rounded-lg text-sm break-words ${msg.sender === "user"
-                                                ? "bg-gradient-to-r from-amber-600 to-amber-700 text-white"
-                                                : "bg-white text-gray-800 shadow-sm border border-gray-100"
+                                            className={`relative px-3 py-2.5 rounded-2xl text-sm leading-relaxed break-words ${msg.sender === "user"
+                                                ? "bg-gradient-to-r from-amber-600 to-amber-700 text-white rounded-br-md shadow-sm"
+                                                : "bg-white text-gray-800 rounded-bl-md shadow-sm border border-gray-100"
                                                 }`}
                                         >
-                                            {msg.text}
+                                            <div className="whitespace-pre-line">
+                                                {msg.text}
+                                            </div>
                                             {/* Timestamp */}
                                             <div className={`text-[9px] mt-1 ${msg.sender === "user" ? "text-amber-100" : "text-gray-400"} flex items-center justify-end gap-1`}>
                                                 {formatTime(msg.timestamp)}
@@ -394,17 +400,28 @@ const ChatBot = () => {
                                                             navigate(`/product/${p.id}`);
                                                             setOpen(false);
                                                         }}
-                                                        className="min-w-[100px] bg-white border border-amber-100 rounded-lg p-2 cursor-pointer shadow-sm hover:shadow-md transition-all"
+                                                        className="
+    min-w-[125px] max-w-[125px]
+    bg-white
+    border border-amber-100
+    rounded-xl
+    p-2
+    cursor-pointer
+    shadow-sm
+    hover:shadow-lg
+    hover:border-amber-300
+    transition-all
+"
                                                     >
                                                         <img
                                                             src={p.image}
                                                             alt={p.name}
-                                                            className="w-full h-16 object-cover rounded"
+                                                            className="w-full h-20 object-cover rounded-lg"
                                                         />
-                                                        <div className="text-xs mt-1 font-medium truncate text-gray-700">
+                                                        <div className="text-xs mt-2 font-semibold truncate text-gray-700">
                                                             {p.name}
                                                         </div>
-                                                        <div className="text-xs text-amber-700 font-semibold">
+                                                        <div className="text-sm mt-0.5 text-amber-700 font-bold">
                                                             ₹{p.price}
                                                         </div>
                                                     </motion.div>
@@ -424,22 +441,22 @@ const ChatBot = () => {
                                     <div className="w-6 h-6 rounded-full overflow-hidden mr-2 flex-shrink-0 border border-amber-200">
                                         <img src="/ansari.png" alt="Ansari" className="w-full h-full object-cover" />
                                     </div>
-                                    <div className="bg-white rounded-lg p-3 shadow-sm border border-gray-100">
+                                    <div className="bg-white rounded-2xl rounded-bl-md px-4 py-3 shadow-sm border border-gray-100">
                                         <div className="flex space-x-1">
                                             <motion.div
                                                 animate={{ y: [0, -5, 0] }}
                                                 transition={{ duration: 0.6, repeat: Infinity, delay: 0 }}
-                                                className="w-2 h-2 bg-amber-400 rounded-full"
+                                                className="w-1.5 h-1.5 bg-amber-400 rounded-full"
                                             />
                                             <motion.div
                                                 animate={{ y: [0, -5, 0] }}
                                                 transition={{ duration: 0.6, repeat: Infinity, delay: 0.2 }}
-                                                className="w-2 h-2 bg-amber-500 rounded-full"
+                                                className="w-1.5 h-1.5 bg-amber-500 rounded-full"
                                             />
                                             <motion.div
                                                 animate={{ y: [0, -5, 0] }}
                                                 transition={{ duration: 0.6, repeat: Infinity, delay: 0.4 }}
-                                                className="w-2 h-2 bg-amber-600 rounded-full"
+                                                className="w-1.5 h-1.5 bg-amber-600 rounded-full"
                                             />
                                         </div>
                                     </div>
@@ -453,7 +470,12 @@ const ChatBot = () => {
                                     transition={{ delay: 0.3 }}
                                     className="mt-3"
                                 >
-                                    <p className="text-xs text-gray-500 mb-2 ml-2">Suggested questions:</p>
+                                    <div className="flex items-center gap-2 mb-3 ml-1">
+                                        <span className="text-sm">💡</span>
+                                        <p className="text-xs font-medium text-gray-500">
+                                            Try asking
+                                        </p>
+                                    </div>
                                     <div className="space-y-2">
                                         {predefinedQuestions.map((q, i) => (
                                             <motion.div
@@ -464,7 +486,22 @@ const ChatBot = () => {
                                                 whileHover={{ scale: 1.02, x: 5 }}
                                                 whileTap={{ scale: 0.98 }}
                                                 onClick={() => sendMessage(q)}
-                                                className="bg-white text-sm px-3 py-2 rounded-lg w-fit cursor-pointer shadow-sm hover:shadow-md border border-amber-200 text-gray-700 hover:border-amber-400 transition-all"
+                                                className="
+    bg-white
+    text-xs sm:text-sm
+    px-3 py-2.5
+    rounded-xl
+    w-fit
+    cursor-pointer
+    shadow-sm
+    hover:shadow-md
+    hover:-translate-y-0.5
+    border border-amber-100
+    text-gray-700
+    hover:border-amber-400
+    hover:bg-amber-50
+    transition-all
+"
                                             >
                                                 {q}
                                             </motion.div>
@@ -474,14 +511,26 @@ const ChatBot = () => {
                             )}
                             <div ref={messagesEndRef} />
                         </div>
-
-                        <div className="bg-white border-t border-amber-100 p-2 flex items-center space-x-2">
+                        <div className="bg-white border-t border-amber-100 p-2.5 flex items-center gap-2">
                             <input
                                 type="text"
                                 value={input}
                                 onChange={(e) => setInput(e.target.value)}
                                 placeholder="Type a message..."
-                                className="flex-1 px-4 py-2 outline-none text-sm bg-gray-50 rounded-full border border-gray-200 focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-all"
+                                className="
+    flex-1
+    px-4 py-2.5
+    outline-none
+    text-sm
+    bg-gray-50
+    rounded-full
+    border border-gray-200
+    focus:border-amber-400
+    focus:bg-white
+    focus:ring-2
+    focus:ring-amber-100
+    transition-all
+"
                                 onKeyDown={(e) => {
                                     if (e.key === "Enter") sendMessage();
                                 }}
@@ -490,9 +539,9 @@ const ChatBot = () => {
                                 whileHover={{ scale: 1.1 }}
                                 whileTap={{ scale: 0.9 }}
                                 onClick={() => sendMessage()}
-                                className={`p-2 rounded-full ${input.trim()
-                                    ? "bg-gradient-to-r from-amber-600 to-amber-700 text-white shadow-md"
-                                    : "bg-gray-100 text-gray-400 cursor-not-allowed"
+                                className={`w-10 h-10 flex items-center justify-center rounded-full ${input.trim()
+                                        ? "bg-gradient-to-r from-amber-600 to-amber-700 text-white shadow-md hover:shadow-lg"
+                                        : "bg-gray-100 text-gray-400 cursor-not-allowed"
                                     } transition-all`}
                                 disabled={!input.trim()}
                             >
